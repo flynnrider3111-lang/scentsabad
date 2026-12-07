@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@import "./house.css";
+
+@theme inline {
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+
+  --color-canvas: #ffffff;
+  --color-alabaster: #f7f6f2;
+  --color-stone: #f0eee9;
+  --color-stone-deep: #e6e3dc;
+
+  --color-ink: #141413;
+  --color-ink-soft: #2e2d2a;
+  --color-ink-muted: #5a5854;
+  --color-ink-subtle: #827f79;
+
+  --color-pine: #1b2420;
+  --color-pine-soft: #28352f;
+  --color-brass: #8c7355;
+  --color-brass-soft: #a89174;
+  --color-sage: #2f4f3e;
+  --color-oxblood: #7f2b28;
+  --color-oxblood-deep: #631f1d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #141413;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #141413;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: #141413;
+    color: #ffffff;
+  }
+}
+
+.font-display {
+  font-family: var(--font-serif);
+  font-feature-settings: "liga" 1, "kern" 1;
+}
+
+/* Explicit Urdu script styling (for the top Urdu toggle button in LTR mode) */
+.font-urdu-btn {
+  font-family: var(--font-urdu-nastaliq), var(--font-urdu-sans), serif;
+  letter-spacing: 0 !important;
+  line-height: 1.85;
+}
+
+/* Full RTL / Urdu document typography rules */
+html[lang="ur"] body {
+  font-family: var(--font-urdu-sans), var(--font-inter), sans-serif;
+  line-height: 1.8;
+}
+
+html[lang="ur"] *:not(.font-mono) {
+  letter-spacing: 0 !important;
+  text-transform: none;
+}
+
+html[lang="ur"] .font-display {
+  font-family: var(--font-urdu-nastaliq), var(--font-urdu-sans), serif;
+  line-height: 1.95 !important;
+  padding-top: 0.08em;
+  padding-bottom: 0.14em;
+}
+
+.drawer-shadow {
+  box-shadow: -20px 0 60px -24px rgba(20, 20, 19, 0.22);
+}
+
+html[dir="rtl"] .drawer-shadow {
+  box-shadow: 20px 0 60px -24px rgba(20, 20, 19, 0.22);
+}
+
+/* Minimal neutral scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f7f6f2;
+}
+::-webkit-scrollbar-thumb {
+  background: #cfcbc2;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #827f79;
+}
+
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInSoft 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawerInRtl {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+html[dir="rtl"] .animate-drawer-in {
+  animation: drawerInRtl 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

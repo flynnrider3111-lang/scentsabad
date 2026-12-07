@@ -1,0 +1,23 @@
+# Dependencies and generated Next.js output
+node_modules/
+.next/
+out/
+
+# Local environment files — only the placeholder example is committed
+.env
+.env.*
+!.env.example
+
+# Database exports, credentials, local logs and test artifacts
+*.sql.gz
+catalog-data.sql
+*.dump
+*.log
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# OS/editor files
+.DS_Store
+*.swp

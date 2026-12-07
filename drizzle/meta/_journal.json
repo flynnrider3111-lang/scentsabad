@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796637422373,
+      "tag": "0000_auth_security_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796650985348,
+      "tag": "0001_email_verification_codes",
+      "breakpoints": true
+    }
+  ]
+}
