@@ -28,8 +28,11 @@ function resolvePool(): Pool {
     );
   }
 
+  const needsSsl = /neon\.tech|neon\.build|render\.com|sslmode=require/i.test(databaseUrl);
   const instance = new Pool({
     connectionString: databaseUrl,
+    // Managed providers (Neon, Render) terminate TLS at the edge and require it.
+    ...(needsSsl ? { ssl: { rejectUnauthorized: false } } : {}),
     // Small pools are intentional for serverless/Cloud Run concurrency limits.
     max: 4,
     idleTimeoutMillis: 10000,
