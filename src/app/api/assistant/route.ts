@@ -1,9 +1,6 @@
-import { db } from "@/db";
-import { ensureSeeded } from "@/db/bootstrap";
-import { products, promoCodes, storeSettings } from "@/db/schema";
+import { getStaticStoreData } from "@/lib/assistant-data";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { parseSafeJsonBody } from "@/lib/security";
-import { asc, eq } from "drizzle-orm";
 import { z } from "zod";
 
 export const dynamic = "force-dynamic";
@@ -152,67 +149,14 @@ export async function POST(req: Request) {
   }
 
   try {
-    await ensureSeeded();
-    const [productRows, [settings], promoRows] = await Promise.all([
-      db
-        .select()
-        .from(products)
-        .where(eq(products.isPublished, true))
-        .orderBy(asc(products.sortOrder)),
-      db.select().from(storeSettings).limit(1),
-      db.select().from(promoCodes).where(eq(promoCodes.isActive, true)),
-    ]);
+    // Phase 1: answer from the static catalog built into the code (the same
+    // products and settings the site seeds with). Live database reading —
+    // so owner-portal edits reach the assistant automatically — is phase 2
+    // and plugs in here by swapping getStaticStoreData() for a DB query.
+    const { products: productRows, settings, promos: activePromos } =
+      getStaticStoreData();
 
-    const activePromos = promoRows
-      .filter((p) => !p.expiresAt || p.expiresAt.getTime() > Date.now())
-      .map((p) => ({
-        code: p.code,
-        description: p.description,
-        type: p.type,
-        value: p.value,
-        minOrderCents: p.minOrderCents,
-      }));
-
-    const storeContext = buildStoreContext(
-      productRows.map((p) => ({
-        slug: p.slug,
-        title: p.title,
-        subtitle: p.subtitle,
-        description: p.description,
-        priceCents: p.priceCents,
-        compareAtPriceCents: p.compareAtPriceCents,
-        volumeMl: p.volumeMl,
-        category: p.category,
-        concentration: p.concentration,
-        scentFamily: p.scentFamily,
-        topNotes: p.topNotes,
-        heartNotes: p.heartNotes,
-        baseNotes: p.baseNotes,
-        longevity: p.longevity,
-        sillage: p.sillage,
-        badge: p.badge,
-        inStock: p.inStock,
-      })),
-      settings
-        ? {
-            brandName: settings.brandName,
-            brandTagline: settings.brandTagline,
-            announcementText: settings.announcementText,
-            heroSubheadline: settings.heroSubheadline,
-            storyHeadline: settings.storyHeadline,
-            storyBody: settings.storyBody,
-            footerNote: settings.footerNote,
-            contactEmail: settings.contactEmail,
-            contactPhone: settings.contactPhone,
-            instagramHandle: settings.instagramHandle,
-            currencySymbol: settings.currencySymbol,
-            currencyCode: settings.currencyCode,
-            freeShippingThresholdCents: settings.freeShippingThresholdCents,
-            flatShippingCents: settings.flatShippingCents,
-          }
-        : null,
-      activePromos
-    );
+    const storeContext = buildStoreContext(productRows, settings, activePromos);
 
     const { message, history } = parsed.data;
     const contents = [
