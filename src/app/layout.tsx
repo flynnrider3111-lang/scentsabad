@@ -8,6 +8,7 @@ import {
   Noto_Nastaliq_Urdu,
   Noto_Sans_Arabic,
 } from "next/font/google";
+import { AssistantChat } from "@/components/AssistantChat";
 import { StoreProvider } from "@/components/StoreProvider";
 import { LANG_COOKIE_NAME, type Language } from "@/lib/i18n";
 import "./globals.css";
@@ -83,7 +84,10 @@ export default async function RootLayout({
       className={`${cormorant.variable} ${inter.variable} ${notoNastaliqUrdu.variable} ${notoSansArabic.variable}`}
     >
       <body className="min-h-screen bg-white text-[#141413] font-sans antialiased">
-        <StoreProvider initialLang={initialLang}>{children}</StoreProvider>
+        <StoreProvider initialLang={initialLang}>
+          {children}
+          <AssistantChat />
+        </StoreProvider>
       </body>
     </html>
   );
