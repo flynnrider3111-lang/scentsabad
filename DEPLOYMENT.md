@@ -171,10 +171,12 @@ with). It works without a live database connection. Live database reading —
 so anything you change in the owner portal is picked up automatically — will
 be added later in `src/lib/assistant-data.ts`.
 
-1. Get a free API key from Google AI Studio: https://aistudio.google.com/app/apikey
-2. Store it as a secret: `printf '%s' "YOUR_GEMINI_KEY" | gcloud secrets create gemini-api-key --data-file=-`
-3. In Cloud Run → scentsabad → Edit & deploy new revision → Variables & secrets, add `GEMINI_API_KEY` from Secret Manager `gemini-api-key:latest`.
+1. Get a free API key from Groq (no credit card): https://console.groq.com — sign in, open API Keys, create a key.
+2. Store it as a secret: `printf '%s' "YOUR_GROQ_KEY" | gcloud secrets create groq-api-key --data-file=-`
+3. In Cloud Run → scentsabad → Edit & deploy new revision → Variables & secrets, add `GROQ_API_KEY` from Secret Manager `groq-api-key:latest`.
 4. Deploy the new revision. The chat button appears on the storefront once the key is set; without it the button stays hidden.
+
+Groq's free plan allows 30 requests a minute and 1,000 a day for this model — plenty for a small shop.
 
 The assistant is rate-limited to 10 messages per minute per visitor, answers
 only from store data (it never invents products or prices), replies in the
