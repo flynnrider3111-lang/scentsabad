@@ -19,7 +19,7 @@ interface SiteHeaderProps {
 }
 
 const DEFAULT_EN_ANNOUNCEMENT =
-  "Complimentary shipping & sample vial on orders over $120";
+  "Complimentary shipping & sample vial on orders over Rs 10,000";
 
 export function SiteHeader({
   settings: rawSettings,
