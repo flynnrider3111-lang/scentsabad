@@ -754,6 +754,21 @@ export const UI_TEXT = {
       storeOverview: "Store Overview",
       addProduct: "Add Product",
     },
+    assistant: {
+      title: "Shop Assistant",
+      greeting:
+        "Hello! Ask me anything about our fragrances, prices, or delivery — I'll guide you.",
+      placeholder: "Ask about a fragrance…",
+      send: "Send",
+      close: "Close chat",
+      open: "Chat with our shop assistant",
+      thinking: "Thinking…",
+      error:
+        "Sorry, I couldn't answer just now. Please try again, or email concierge@scentsabad.com.",
+      chip1: "Which fragrance lasts longest?",
+      chip2: "What is the delivery cost?",
+      chip3: "Recommend something woody",
+    },
   },
   ur: {
     translateBtn: "English",
@@ -1022,6 +1037,21 @@ export const UI_TEXT = {
       viewStore: "اسٹور دیکھیں",
       storeOverview: "اسٹور کا مجموعی جائزہ",
       addProduct: "نئی پروڈکٹ شامل کریں",
+    },
+    assistant: {
+      title: "دکان کا معاون",
+      greeting:
+        "السلام علیکم! خوشبوؤں، قیمتوں یا ڈیلیوری کے بارے میں کچھ بھی پوچھیں — میں رہنمائی کروں گا۔",
+      placeholder: "کسی خوشبو کے بارے میں پوچھیں…",
+      send: "بھیجیں",
+      close: "چیٹ بند کریں",
+      open: "دکان کے معاون سے چیٹ کریں",
+      thinking: "سوچ رہا ہوں…",
+      error:
+        "معذرت، ابھی جواب نہیں دے سکا۔ دوبارہ کوشش کریں یا concierge@scentsabad.com پر ای میل کریں۔",
+      chip1: "کون سی خوشبو سب سے زیادہ دیر تک رہتی ہے؟",
+      chip2: "ڈیلیوری کی قیمت کیا ہے؟",
+      chip3: "لکڑی کی خوشبو والی کوئی چیز تجویز کریں",
     },
   },
 } as const;
