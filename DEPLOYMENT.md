@@ -166,10 +166,10 @@ Vercel's free Hobby resources are intended for personal projects and demos, with
 ## 8. Enable the shop assistant
 
 The storefront has a chat assistant that answers customer questions from the
-live catalog: it reads products, descriptions, prices, shipping, and promos
-from the database on every question, so anything you change in the owner
-portal is picked up automatically — no redeploy is needed for description or
-price changes.
+catalog built into the code (the same 8 products and settings the site seeds
+with). It works without a live database connection. Live database reading —
+so anything you change in the owner portal is picked up automatically — will
+be added later in `src/lib/assistant-data.ts`.
 
 1. Get a free API key from Google AI Studio: https://aistudio.google.com/app/apikey
 2. Store it as a secret: `printf '%s' "YOUR_GEMINI_KEY" | gcloud secrets create gemini-api-key --data-file=-`
