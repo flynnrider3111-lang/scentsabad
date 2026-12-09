@@ -9,6 +9,7 @@ import {
   Noto_Sans_Arabic,
 } from "next/font/google";
 import { AssistantChat } from "@/components/AssistantChat";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { StoreProvider } from "@/components/StoreProvider";
 import { LANG_COOKIE_NAME, type Language } from "@/lib/i18n";
 import "./globals.css";
@@ -87,6 +88,7 @@ export default async function RootLayout({
         <StoreProvider initialLang={initialLang}>
           {children}
           <AssistantChat />
+          <WhatsAppButton />
         </StoreProvider>
       </body>
     </html>
