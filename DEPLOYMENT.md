@@ -163,6 +163,24 @@ Check:
 
 Vercel's free Hobby resources are intended for personal projects and demos, with monthly usage limits and fair-use rules. For a commercial production store, the Cloud Run free quota or an appropriate paid plan is safer and more suitable. Never depend on a free host's filesystem for permanent data.
 
+## 8. Enable the shop assistant
+
+The storefront has a chat assistant that answers customer questions from the
+live catalog: it reads products, descriptions, prices, shipping, and promos
+from the database on every question, so anything you change in the owner
+portal is picked up automatically — no redeploy is needed for description or
+price changes.
+
+1. Get a free API key from Google AI Studio: https://aistudio.google.com/app/apikey
+2. Store it as a secret: `printf '%s' "YOUR_GEMINI_KEY" | gcloud secrets create gemini-api-key --data-file=-`
+3. In Cloud Run → scentsabad → Edit & deploy new revision → Variables & secrets, add `GEMINI_API_KEY` from Secret Manager `gemini-api-key:latest`.
+4. Deploy the new revision. The chat button appears on the storefront once the key is set; without it the button stays hidden.
+
+The assistant is rate-limited to 10 messages per minute per visitor, answers
+only from store data (it never invents products or prices), replies in the
+customer's language, and never touches order data — order questions are
+directed to the Track Order page or concierge@scentsabad.com.
+
 ## Remaining operational responsibilities
 
 Free tiers do not remove production responsibilities: enable database backups/point-in-time recovery, restrict DB roles, monitor billing and email quotas, set DDoS/rate-limit controls at the edge, review audit alerts, rotate secrets after any leak, and test recovery before taking real orders. No application is completely unhackable.
