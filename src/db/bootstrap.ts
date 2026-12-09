@@ -1,4 +1,4 @@
-import { HOUSE_LOGO, HOUSE_NAME } from "@/lib/brand";
+import { HOUSE_NAME } from "@/lib/brand";
 import { db } from "@/db";
 import {
   ownerSessions,
@@ -20,7 +20,7 @@ export const INITIAL_PRODUCTS = [
     subtitle: "Sea salt, dry Atlas cedar & white ambrette",
     description:
       "Clean coastal air cut with dry timber. Salt & Cedar opens with crisp Calabrian bergamot and mineral sea salt before settling into pale Atlas cedar, papery orris, and warm skin musk. Designed for effortless daily wear in any season.",
-    priceCents: 16500,
+    priceCents: 650000,
     compareAtPriceCents: null,
     volumeMl: "50 ml / 1.7 fl oz",
     category: "eau-de-parfum",
@@ -35,8 +35,8 @@ export const INITIAL_PRODUCTS = [
     primaryImageUrl: "/images/product-sel-cedre.jpg",
     galleryImages: [
       "/images/product-sel-cedre.jpg",
-      "/images/product-sel-cedre-alt.jpg",
-      "/images/atelier-lab.jpg",
+      "/images/product-ambre-cedar.jpg",
+      "/images/scentsabad-campaign.jpg",
     ],
     inStock: true,
     stockCount: 34,
@@ -50,7 +50,7 @@ export const INITIAL_PRODUCTS = [
     subtitle: "Warm labdanum, smoked tea & spiced amber",
     description:
       "Quiet evening warmth housed in UV-protective amber glass. Crushed cardamom and dry black tea fold slowly into resinous labdanum, roasted tonka, and aged Virginia cedar. Rich without sweetness, grounded and tailored.",
-    priceCents: 18500,
+    priceCents: 750000,
     compareAtPriceCents: null,
     volumeMl: "50 ml / 1.7 fl oz",
     category: "eau-de-parfum",
@@ -66,7 +66,7 @@ export const INITIAL_PRODUCTS = [
     galleryImages: [
       "/images/product-bois-ambre.jpg",
       "/images/product-amber-mist.jpg",
-      "/images/atelier-lab.jpg",
+      "/images/product-ambre-cedar.jpg",
     ],
     inStock: true,
     stockCount: 24,
@@ -80,7 +80,7 @@ export const INITIAL_PRODUCTS = [
     subtitle: "Crushed fig leaf, damp root & green cypress",
     description:
       "An architectural green composition built around earthy Haitian vetiver root. Sharp cypress needles and bruised fig leaf brighten the opening, resting over dry oakmoss, pale sandalwood, and cool river stone.",
-    priceCents: 15800,
+    priceCents: 600000,
     compareAtPriceCents: null,
     volumeMl: "50 ml / 1.7 fl oz",
     category: "eau-de-parfum",
@@ -95,7 +95,7 @@ export const INITIAL_PRODUCTS = [
     primaryImageUrl: "/images/product-vetiver-mineral.jpg",
     galleryImages: [
       "/images/product-vetiver-mineral.jpg",
-      "/images/hero-driftwood.jpg",
+      "/images/scentsabad-campaign.jpg",
     ],
     inStock: true,
     stockCount: 29,
@@ -109,8 +109,8 @@ export const INITIAL_PRODUCTS = [
     subtitle: "Rain on slate, juniper berry & cold incense",
     description:
       "Inspired by sudden rain over dark stone. Crisp juniper berry and crushed eucalyptus cool the skin immediately, giving way to dry Somalian frankincense, violet leaf, and silver birch.",
-    priceCents: 19500,
-    compareAtPriceCents: 21500,
+    priceCents: 850000,
+    compareAtPriceCents: 950000,
     volumeMl: "50 ml / 1.7 fl oz",
     category: "eau-de-parfum",
     concentration: "Extrait de Parfum 30%",
@@ -124,8 +124,8 @@ export const INITIAL_PRODUCTS = [
     primaryImageUrl: "/images/pluie-de-pierre-signature.jpg",
     galleryImages: [
       "/images/pluie-de-pierre-signature.jpg",
-      "/images/hero-marble.jpg",
-      "/images/hero-driftwood.jpg",
+      "/images/scentsabad-campaign.jpg",
+      "/images/product-amber-mist.jpg",
     ],
     inStock: true,
     stockCount: 16,
@@ -139,7 +139,7 @@ export const INITIAL_PRODUCTS = [
     subtitle: "Pure alcohol-free oil · Sandalwood & myrrh",
     description:
       "Concentrated botanical oil formulated without alcohol for close, slow diffusion with body heat. Creamy Mysore sandalwood, sweet myrrh tears, and faint toasted papyrus wear like a second skin alone or layered under any spray.",
-    priceCents: 12500,
+    priceCents: 450000,
     compareAtPriceCents: null,
     volumeMl: "30 ml / 1.0 fl oz",
     category: "attar-oils",
@@ -154,7 +154,7 @@ export const INITIAL_PRODUCTS = [
     primaryImageUrl: "/images/product-santal-brule.jpg",
     galleryImages: [
       "/images/product-santal-brule.jpg",
-      "/images/gallery-stones-amber.jpg",
+      "/images/product-ambre-cedar.jpg",
     ],
     inStock: true,
     stockCount: 19,
@@ -168,7 +168,7 @@ export const INITIAL_PRODUCTS = [
     subtitle: "Pure alcohol-free oil · Dark agarwood & rose",
     description:
       "Aged heartwood resin softened with a whisper of dry damask rose and saffron thread. Deep, composed, and remarkably smooth—one drop on the wrist carries cleanly from evening through morning.",
-    priceCents: 14800,
+    priceCents: 550000,
     compareAtPriceCents: null,
     volumeMl: "15 ml / 0.5 fl oz",
     category: "attar-oils",
@@ -197,7 +197,7 @@ export const INITIAL_PRODUCTS = [
     subtitle: "Home fragrance vessel · Pressed linen & white cedar",
     description:
       "Understated continuous scent for living spaces and quiet studies. Crisp pressed cotton, powdery Florentine iris, and sunlit white cedar presented in a clean glass vessel with natural uncoated reeds.",
-    priceCents: 9800,
+    priceCents: 350000,
     compareAtPriceCents: null,
     volumeMl: "200 ml / 6.7 fl oz",
     category: "home-incense",
@@ -226,8 +226,8 @@ export const INITIAL_PRODUCTS = [
     subtitle: "30 ml + 10 ml travel pairing · Santal & Oud",
     description:
       "Two signature alcohol-free perfume oils paired for home and transit. Wear Burnished Sandalwood Oil through daylight hours and layer Oud Noir into the evening for a bespoke woody-resinous signature.",
-    priceCents: 11200,
-    compareAtPriceCents: 13500,
+    priceCents: 500000,
+    compareAtPriceCents: 600000,
     volumeMl: "30 ml + 10 ml",
     category: "discovery-sets",
     concentration: "Pure Perfume Oils",
@@ -242,7 +242,6 @@ export const INITIAL_PRODUCTS = [
     galleryImages: [
       "/images/product-atelier-duo.jpg",
       "/images/product-ambre-cedar.jpg",
-      "/images/atelier-lab.jpg",
     ],
     inStock: true,
     stockCount: 36,
@@ -265,8 +264,14 @@ async function runSeedInternal(): Promise<void> {
       brandName: HOUSE_NAME,
       brandTagline: "Fine Fragrances",
       showTempBadge: false,
-      logoUrl: HOUSE_LOGO,
+      logoUrl: "/brand/scentsabad-logo-universal.png",
       logoSubtext: "PERFUMES",
+      announcementText:
+        "Complimentary shipping & sample vial on orders over Rs 10,000",
+      currencySymbol: "Rs",
+      currencyCode: "PKR",
+      freeShippingThresholdCents: 1000000,
+      flatShippingCents: 20000,
     });
   }
 
@@ -333,10 +338,10 @@ async function runSeedInternal(): Promise<void> {
         },
         {
           code: "ATELIER25",
-          description: "$25 off orders over $180",
+          description: "Rs 2,500 off orders over Rs 18,000",
           type: "fixed",
-          value: 2500,
-          minOrderCents: 18000,
+          value: 250000,
+          minOrderCents: 1800000,
           maxUses: 100,
           usedCount: 0,
           isActive: true,

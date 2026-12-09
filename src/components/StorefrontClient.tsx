@@ -198,34 +198,32 @@ export function StorefrontClient({
         {/* ======================== PRODUCT CATALOG GRID ======================== */}
         <section
           id="collection"
-          className="house-archive max-w-[1512px] mx-auto px-5 sm:px-8 lg:px-12 pt-11 lg:pt-12 pb-20 lg:pb-24"
+          className="house-archive max-w-[1512px] mx-auto px-5 sm:px-8 lg:px-12 pt-16 lg:pt-20 pb-24 lg:pb-28"
         >
-          {/* Minimal Editorial Header */}
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[#827F79]">
-                {t.home.archiveEyebrow}
-              </p>
-              <h2 className="mt-2 font-display text-3xl sm:text-[2.9rem] leading-none font-light tracking-[-0.01em] text-[#141413]">
-                {t.home.collectionHeading}
-              </h2>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4">
-              {owner && editMode && (
-                <button
-                  type="button"
-                  onClick={openNewProduct}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#141413] text-white text-[11px] uppercase tracking-[0.14em] font-medium hover:bg-[#2E2D2A] transition-colors"
-                >
-                  <Plus className="h-3.5 w-3.5" /> {t.home.newProduct}
-                </button>
-              )}
-              <span className="text-xs text-[#827F79] tabular-nums">
-                {visiblePairs.length}{" "}
-                {visiblePairs.length === 1 ? t.home.piece : t.home.pieces}
-              </span>
-            </div>
+          {/* Centred Editorial Header */}
+          <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-12">
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[#8C7355] font-medium">
+              {t.home.archiveEyebrow}
+            </p>
+            <h2 className="mt-2 font-display text-3xl sm:text-[2.9rem] leading-none font-light tracking-[-0.01em] text-[#141413]">
+              {t.home.collectionHeading}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#6B6862] font-light">
+              {t.home.collectionIntro}
+            </p>
+            <p className="mt-3 text-xs text-[#827F79] tabular-nums">
+              {visiblePairs.length}{" "}
+              {visiblePairs.length === 1 ? t.home.piece : t.home.pieces}
+            </p>
+            {owner && editMode && (
+              <button
+                type="button"
+                onClick={openNewProduct}
+                className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 bg-[#141413] text-white text-[11px] uppercase tracking-[0.14em] font-medium hover:bg-[#2E2D2A] transition-colors"
+              >
+                <Plus className="h-3.5 w-3.5" /> {t.home.newProduct}
+              </button>
+            )}
           </div>
 
           {/* Filter Underline Bar & Sort */}
@@ -307,6 +305,114 @@ export function StorefrontClient({
               </label>
             </div>
           </div>
+
+          {/* Best Sellers — two featured compositions */}
+          {selectedCategory === "all" && !searchQuery.trim() && (
+            <div className="mb-12 lg:mb-16">
+              <div className="text-center max-w-xl mx-auto mb-8">
+                <p className="text-[11px] uppercase tracking-[0.22em] text-[#8C7355] font-medium">
+                  {t.home.bestSellersEyebrow}
+                </p>
+                <h3 className="mt-2 font-display text-2xl sm:text-3xl leading-tight font-light text-[#141413]">
+                  {t.home.bestSellersHeading}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#6B6862] font-light">
+                  {t.home.bestSellersIntro}
+                </p>
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+                {visiblePairs
+                  .filter(({ raw }) => raw.isFeatured)
+                  .sort((a, b) => a.raw.sortOrder - b.raw.sortOrder)
+                  .slice(0, 2)
+                  .map(({ raw, display: product }) => (
+                    <article
+                      key={raw.id}
+                      className="group grid grid-cols-1 sm:grid-cols-2 bg-white border border-[#E6E3DC] overflow-hidden"
+                    >
+                      <Link
+                        href={`/product/${raw.slug}`}
+                        className="block aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden bg-[#F0EEE9]"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={raw.primaryImageUrl}
+                          alt={product.title}
+                          className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        />
+                      </Link>
+                      <div className="p-6 sm:p-8 flex flex-col">
+                        {product.badge && (
+                          <p className="text-[10px] uppercase tracking-[0.2em] text-[#8C7355] font-medium">
+                            {product.badge}
+                          </p>
+                        )}
+                        <h4 className="mt-2 font-display text-2xl leading-snug font-normal text-[#141413]">
+                          <Link
+                            href={`/product/${raw.slug}`}
+                            className="hover:text-[#8C7355] transition-colors"
+                          >
+                            {product.title}
+                          </Link>
+                        </h4>
+                        <p className="mt-1 text-[12px] text-[#6B6862] font-light leading-relaxed">
+                          {product.subtitle}
+                        </p>
+                        <div className="mt-4 flex flex-wrap gap-1.5">
+                          {product.topNotes
+                            .split(/[,،]/)
+                            .map((n) => n.trim())
+                            .filter(Boolean)
+                            .slice(0, 3)
+                            .map((note) => (
+                              <span
+                                key={note}
+                                className="px-2.5 py-1 bg-[#F7F6F2] border border-[#E6E3DC] text-[10.5px] text-[#5A5854]"
+                              >
+                                {note}
+                              </span>
+                            ))}
+                        </div>
+                        <p className="mt-4 text-[11px] text-[#827F79]">
+                          {product.concentration} ·{" "}
+                          {product.volumeMl.split("/")[0]?.trim()}
+                        </p>
+                        <div className="mt-auto pt-5 flex items-center justify-between gap-3">
+                          <span dir="ltr" className="flex items-baseline gap-2">
+                            {raw.compareAtPriceCents &&
+                              raw.compareAtPriceCents > raw.priceCents && (
+                                <span className="text-[12px] line-through tabular-nums text-[#9A968E]">
+                                  {formatPrice(raw.compareAtPriceCents, sym)}
+                                </span>
+                              )}
+                            <span className="text-base tabular-nums text-[#141413]">
+                              {formatPrice(raw.priceCents, sym)}
+                            </span>
+                          </span>
+                          <button
+                            type="button"
+                            disabled={!raw.inStock}
+                            onClick={() =>
+                              addToBag({
+                                productId: raw.id,
+                                slug: raw.slug,
+                                title: raw.title,
+                                volumeMl: raw.volumeMl,
+                                priceCents: raw.priceCents,
+                                imageUrl: raw.primaryImageUrl,
+                              })
+                            }
+                            className="px-5 py-2.5 bg-[#141413] text-white text-[11px] uppercase tracking-[0.14em] font-medium hover:bg-[#2E2D2A] disabled:opacity-40 transition-colors"
+                          >
+                            {raw.inStock ? t.home.addToBag : t.home.soldOut}
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+              </div>
+            </div>
+          )}
 
           {/* Discreet Owner Live Edit Strip */}
           {owner && editMode && (
@@ -562,7 +668,29 @@ export function StorefrontClient({
           </div>
         </section>
 
-
+        {/* ======================== HOUSE PROMISES ======================== */}
+        <section className="bg-white border-b border-[#E6E3DC]">
+          <div className="max-w-[1512px] mx-auto px-5 sm:px-8 lg:px-12 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+            {[
+              t.home.trustBatch,
+              t.home.trustOils,
+              t.home.trustShipping,
+              t.home.trustSample,
+            ].map((promise) => (
+              <p
+                key={promise}
+                className={cn(
+                  "text-[#5A5854] leading-relaxed",
+                  isUrdu
+                    ? "text-xs"
+                    : "text-[11px] uppercase tracking-[0.14em]"
+                )}
+              >
+                {promise}
+              </p>
+            ))}
+          </div>
+        </section>
       </main>
 
       <SiteFooter settings={rawSettings} />

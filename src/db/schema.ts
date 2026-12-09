@@ -38,7 +38,7 @@ export const storeSettings = pgTable("store_settings", {
   logoSubtext: text("logo_subtext").notNull().default("PERFUMES"),
   announcementText: text("announcement_text")
     .notNull()
-    .default("Complimentary shipping & sample vial on orders over $120"),
+    .default("Complimentary shipping & sample vial on orders over Rs 10,000"),
   heroEyebrow: text("hero_eyebrow").notNull().default("COLLECTION 01"),
   heroHeadline: text("hero_headline")
     .notNull()
@@ -64,12 +64,12 @@ export const storeSettings = pgTable("store_settings", {
     .default("concierge@scentsabad.com"),
   contactPhone: text("contact_phone").notNull().default("+1 (555) 284-1904"),
   instagramHandle: text("instagram_handle").notNull().default("@scentsabad"),
-  currencySymbol: text("currency_symbol").notNull().default("$"),
-  currencyCode: text("currency_code").notNull().default("USD"),
+  currencySymbol: text("currency_symbol").notNull().default("Rs"),
+  currencyCode: text("currency_code").notNull().default("PKR"),
   freeShippingThresholdCents: integer("free_shipping_threshold_cents")
     .notNull()
-    .default(12000),
-  flatShippingCents: integer("flat_shipping_cents").notNull().default(1200),
+    .default(1000000),
+  flatShippingCents: integer("flat_shipping_cents").notNull().default(20000),
   footerNote: text("footer_note")
     .notNull()
     .default(
