@@ -2,6 +2,7 @@
 
 // WhatsApp icon button, bottom-left of every page. Tapping it opens the
 // shop's WhatsApp chat with a prefilled message.
+// Bottom-left on purpose: the assistant chat button sits bottom-right.
 // To change the number, edit WHATSAPP_NUMBER (digits only, with country
 // code, no "+" or spaces).
 const WHATSAPP_NUMBER = "923120921388";
