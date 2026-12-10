@@ -1,14 +1,21 @@
-import { INITIAL_PRODUCTS } from "@/db/bootstrap";
+import { db } from "@/db";
+import { getStoreSettingsSafe, INITIAL_PRODUCTS } from "@/db/bootstrap";
 import { HOUSE_NAME } from "@/lib/brand";
+import { products, promoCodes } from "@/db/schema";
+import { and, asc, eq, gt, isNull, or } from "drizzle-orm";
 
 /**
- * Phase 1 catalog for the shop assistant: the static data built into the
- * code (the same products and settings the site seeds with). The assistant
- * answers from this, so it works without a live database connection.
+ * Shop assistant data.
  *
- * Phase 2 (live checking): swap getStaticStoreData() for a database query
- * in src/app/api/assistant/route.ts, so owner-portal edits reach the
- * assistant automatically. Nothing else in the route or widget changes.
+ * Live data is the default: getLiveStoreData() reads the same database
+ * tables the storefront shows (published products, store settings, active
+ * promo codes), so anything changed in the owner portal reaches the
+ * assistant automatically — including prices.
+ *
+ * getStaticStoreData() is only a fallback when the database read fails, so
+ * the assistant still answers instead of erroring. It holds the seed
+ * catalog built into the code (the same products and settings the site
+ * seeds with).
  */
 export function getStaticStoreData() {
   const products = INITIAL_PRODUCTS.filter((p) => p.isPublished).map((p) => ({
@@ -67,6 +74,81 @@ export function getStaticStoreData() {
       minOrderCents: 1800000,
     },
   ];
+
+  return { products, settings, promos };
+}
+
+/** Live store data: the same rows the storefront shows, read from the
+ * database on every question. Owner-portal edits (prices, descriptions,
+ * settings, promos) are picked up automatically. */
+export async function getLiveStoreData() {
+  const [liveProducts, settingsRow, livePromos] = await Promise.all([
+    db
+      .select()
+      .from(products)
+      .where(eq(products.isPublished, true))
+      .orderBy(asc(products.sortOrder), asc(products.id)),
+    getStoreSettingsSafe(),
+    db
+      .select()
+      .from(promoCodes)
+      .where(
+        and(
+          eq(promoCodes.isActive, true),
+          or(
+            isNull(promoCodes.expiresAt),
+            gt(promoCodes.expiresAt, new Date())
+          )
+        )
+      ),
+  ]);
+
+  const products = liveProducts.map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    subtitle: p.subtitle,
+    description: p.description,
+    priceCents: p.priceCents,
+    compareAtPriceCents: p.compareAtPriceCents,
+    volumeMl: p.volumeMl,
+    category: p.category,
+    concentration: p.concentration,
+    scentFamily: p.scentFamily,
+    topNotes: p.topNotes,
+    heartNotes: p.heartNotes,
+    baseNotes: p.baseNotes,
+    longevity: p.longevity,
+    sillage: p.sillage,
+    badge: p.badge,
+    inStock: p.inStock,
+  }));
+
+  const settings = settingsRow
+    ? {
+        brandName: settingsRow.brandName,
+        brandTagline: settingsRow.brandTagline,
+        announcementText: settingsRow.announcementText,
+        heroSubheadline: settingsRow.heroSubheadline,
+        storyHeadline: settingsRow.storyHeadline,
+        storyBody: settingsRow.storyBody,
+        footerNote: settingsRow.footerNote,
+        contactEmail: settingsRow.contactEmail,
+        contactPhone: settingsRow.contactPhone,
+        instagramHandle: settingsRow.instagramHandle,
+        currencySymbol: settingsRow.currencySymbol,
+        currencyCode: settingsRow.currencyCode,
+        freeShippingThresholdCents: settingsRow.freeShippingThresholdCents,
+        flatShippingCents: settingsRow.flatShippingCents,
+      }
+    : null;
+
+  const promos = livePromos.map((promo) => ({
+    code: promo.code,
+    description: promo.description,
+    type: promo.type,
+    value: promo.value,
+    minOrderCents: promo.minOrderCents,
+  }));
 
   return { products, settings, promos };
 }
