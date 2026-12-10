@@ -1,4 +1,4 @@
-import { getStaticStoreData } from "@/lib/assistant-data";
+import { getLiveStoreData, getStaticStoreData } from "@/lib/assistant-data";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { parseSafeJsonBody } from "@/lib/security";
 import { z } from "zod";
@@ -149,12 +149,22 @@ export async function POST(req: Request) {
   }
 
   try {
-    // Phase 1: answer from the static catalog built into the code (the same
-    // products and settings the site seeds with). Live database reading —
-    // so owner-portal edits reach the assistant automatically — is phase 2
-    // and plugs in here by swapping getStaticStoreData() for a DB query.
+    // Live data: the assistant reads the same database the storefront
+    // shows, so owner-portal edits (prices, descriptions, promos) reach it
+    // automatically. If the database read fails, it falls back to the
+    // static catalog built into the code so the assistant still answers.
+    let storeData;
+    try {
+      storeData = await getLiveStoreData();
+    } catch (err) {
+      console.error(
+        "POST /api/assistant live data failed, using static catalog:",
+        err
+      );
+      storeData = getStaticStoreData();
+    }
     const { products: productRows, settings, promos: activePromos } =
-      getStaticStoreData();
+      storeData;
 
     const storeContext = buildStoreContext(productRows, settings, activePromos);
 
