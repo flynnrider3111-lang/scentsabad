@@ -163,6 +163,12 @@ Check:
 
 Vercel's free Hobby resources are intended for personal projects and demos, with monthly usage limits and fair-use rules. For a commercial production store, the Cloud Run free quota or an appropriate paid plan is safer and more suitable. Never depend on a free host's filesystem for permanent data.
 
+Live production note: this store actually runs on Vercel (project
+`scentsabad-kunw`, https://scentsabad-kunw.vercel.app), not Cloud Run.
+Merges to `main` auto-deploy. The Hobby plan allows 100 deployments per
+day — if that cap is hit, new deployments are refused for 24 hours, so do
+not redeploy repeatedly.
+
 ## 8. Enable the shop assistant
 
 The storefront has a chat assistant that answers customer questions from the
@@ -172,9 +178,8 @@ so anything you change in the owner portal is picked up automatically — will
 be added later in `src/lib/assistant-data.ts`.
 
 1. Get a free API key from Groq (no credit card): https://console.groq.com — sign in, open API Keys, create a key.
-2. Store it as a secret: `printf '%s' "YOUR_GROQ_KEY" | gcloud secrets create groq-api-key --data-file=-`
-3. In Cloud Run → scentsabad → Edit & deploy new revision → Variables & secrets, add `GROQ_API_KEY` from Secret Manager `groq-api-key:latest`.
-4. Deploy the new revision. The chat button appears on the storefront once the key is set; without it the button stays hidden.
+2. In Vercel → scentsabad-kunw → Settings → Environment Variables, add `GROQ_API_KEY` with your key, environment Production, and save it before deploying.
+3. Deploy (a merge to `main` auto-deploys, or use Redeploy). The chat button appears on the storefront once the key is set; without it the button stays hidden.
 
 Groq's free plan allows 30 requests a minute and 1,000 a day for this model — plenty for a small shop.
 
