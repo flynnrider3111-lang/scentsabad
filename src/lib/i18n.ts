@@ -549,6 +549,8 @@ export const UI_TEXT = {
       trustBatch: "Small-batch, slow macerated",
       trustOils: "Alcohol-free perfume oils",
       trustShipping: "Complimentary shipping over Rs 10,000",
+      trustFreeDelivery: "Free delivery",
+      trustCod: "Cash on delivery",
       trustSample: "Sample vial with every order",
       alcoholFree: "Alcohol-Free",
       purePerfumeOils: "Pure Perfume Oils",
@@ -576,6 +578,9 @@ export const UI_TEXT = {
         `Only ${count} remaining in this batch. Complimentary shipping over ${freeOver}.`,
       inStockNotice: (freeOver: string) =>
         `In stock. Complimentary shipping on orders over ${freeOver}.`,
+      lowStockFreeDelivery: (count: number) =>
+        `Only ${count} remaining in this batch. Free delivery · Cash on delivery.`,
+      inStockFreeDelivery: "In stock. Free delivery · Cash on delivery.",
       outOfStockNotice: "Currently resting for the next batch.",
       notesHeading: "Notes",
       top: "Top",
@@ -755,13 +760,13 @@ export const UI_TEXT = {
       addProduct: "Add Product",
     },
     assistant: {
-      title: "Shop Assistant",
+      title: "Your Assistant",
       greeting:
         "Hello! Ask me anything about our fragrances, prices, or delivery — I'll guide you.",
       placeholder: "Ask about a fragrance…",
       send: "Send",
       close: "Close chat",
-      open: "Chat with our shop assistant",
+      open: "Chat with Your Assistant",
       thinking: "Thinking…",
       error:
         "Sorry, I couldn't answer just now. Please try again, or email concierge@scentsabad.com.",
@@ -833,6 +838,8 @@ export const UI_TEXT = {
       trustBatch: "محدود بیچز، طویل کشید",
       trustOils: "الکحل سے پاک پرفیوم آئلز",
       trustShipping: "Rs 10,000 سے زائد کے آرڈر پر مفت ڈیلیوری",
+      trustFreeDelivery: "مفت ڈیلیوری",
+      trustCod: "کیش آن ڈیلیوری",
       trustSample: "ہر آرڈر کے ساتھ اعزازی سیمپل وائل",
       alcoholFree: "الکحل سے پاک",
       purePerfumeOils: "خالص پرفیوم آئلز",
@@ -860,6 +867,9 @@ export const UI_TEXT = {
         `اس بیچ میں صرف ${count} عدد باقی ہیں۔ ${freeOver} سے زائد کے آرڈر پر مفت ڈیلیوری۔`,
       inStockNotice: (freeOver: string) =>
         `اسٹاک میں دستیاب ہے۔ ${freeOver} سے زائد کے آرڈر پر مفت ڈیلیوری۔`,
+      lowStockFreeDelivery: (count: number) =>
+        `اس بیچ میں صرف ${count} عدد باقی ہیں۔ مفت ڈیلیوری · کیش آن ڈیلیوری۔`,
+      inStockFreeDelivery: "اسٹاک میں دستیاب ہے۔ مفت ڈیلیوری · کیش آن ڈیلیوری۔",
       outOfStockNotice: "اگلے بیچ کی تیاری جاری ہے۔",
       notesHeading: "خوشبو کے مدارج (نوٹس)",
       top: "ابتدائی",
@@ -1039,13 +1049,13 @@ export const UI_TEXT = {
       addProduct: "نئی پروڈکٹ شامل کریں",
     },
     assistant: {
-      title: "دکان کا معاون",
+      title: "آپ کا معاون",
       greeting:
         "السلام علیکم! خوشبوؤں، قیمتوں یا ڈیلیوری کے بارے میں کچھ بھی پوچھیں — میں رہنمائی کروں گا۔",
       placeholder: "کسی خوشبو کے بارے میں پوچھیں…",
       send: "بھیجیں",
       close: "چیٹ بند کریں",
-      open: "دکان کے معاون سے چیٹ کریں",
+      open: "اپنے معاون سے چیٹ کریں",
       thinking: "سوچ رہا ہوں…",
       error:
         "معذرت، ابھی جواب نہیں دے سکا۔ دوبارہ کوشش کریں یا concierge@scentsabad.com پر ای میل کریں۔",

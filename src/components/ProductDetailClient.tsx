@@ -71,6 +71,11 @@ export function ProductDetailClient({
 
   const sym = rawSettings.currencySymbol || "$";
 
+  // Delivery is free for every order the store can take when the
+  // free-shipping threshold sits below the cheapest product's price.
+  const deliveryIsFree =
+    rawSettings.freeShippingThresholdCents <= rawProduct.priceCents;
+
   const gallery = useMemo(() => {
     const unique = new Set<string>();
     if (rawProduct.primaryImageUrl) unique.add(rawProduct.primaryImageUrl);
@@ -389,19 +394,23 @@ export function ProductDetailClient({
                 <p className="text-[12px] text-[#78756E] font-light">
                   {rawProduct.inStock && rawProduct.stockCount > 0
                     ? rawProduct.stockCount <= 5
-                      ? t.product.lowStockNotice(
-                          rawProduct.stockCount,
-                          formatPrice(
-                            rawSettings.freeShippingThresholdCents,
-                            sym
+                      ? deliveryIsFree
+                        ? t.product.lowStockFreeDelivery(rawProduct.stockCount)
+                        : t.product.lowStockNotice(
+                            rawProduct.stockCount,
+                            formatPrice(
+                              rawSettings.freeShippingThresholdCents,
+                              sym
+                            )
                           )
-                        )
-                      : t.product.inStockNotice(
-                          formatPrice(
-                            rawSettings.freeShippingThresholdCents,
-                            sym
+                      : deliveryIsFree
+                        ? t.product.inStockFreeDelivery
+                        : t.product.inStockNotice(
+                            formatPrice(
+                              rawSettings.freeShippingThresholdCents,
+                              sym
+                            )
                           )
-                        )
                     : t.product.outOfStockNotice}
                 </p>
               </div>

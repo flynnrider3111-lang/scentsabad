@@ -670,11 +670,16 @@ export function StorefrontClient({
 
         {/* ======================== HOUSE PROMISES ======================== */}
         <section className="bg-white border-b border-[#E6E3DC]">
-          <div className="max-w-[1512px] mx-auto px-5 sm:px-8 lg:px-12 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+          <div className="max-w-[1512px] mx-auto px-5 sm:px-8 lg:px-12 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-center">
             {[
               t.home.trustBatch,
               t.home.trustOils,
-              t.home.trustShipping,
+              rawProducts.length > 0 &&
+              rawSettings.freeShippingThresholdCents <=
+                Math.min(...rawProducts.map((p) => p.priceCents))
+                ? t.home.trustFreeDelivery
+                : t.home.trustShipping,
+              t.home.trustCod,
               t.home.trustSample,
             ].map((promise) => (
               <p
