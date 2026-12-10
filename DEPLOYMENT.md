@@ -171,11 +171,12 @@ not redeploy repeatedly.
 
 ## 8. Enable the shop assistant
 
-The storefront has a chat assistant that answers customer questions from the
-catalog built into the code (the same 8 products and settings the site seeds
-with). It works without a live database connection. Live database reading —
-so anything you change in the owner portal is picked up automatically — will
-be added later in `src/lib/assistant-data.ts`.
+The storefront has a chat assistant that answers customer questions from
+the live database — the same published products, store settings and active
+promo codes the storefront shows. Anything changed in the owner portal
+(prices, descriptions, promos) reaches the assistant automatically. If the
+database read fails, it falls back to the catalog built into the code so it
+still answers.
 
 1. Get a free API key from Groq (no credit card): https://console.groq.com — sign in, open API Keys, create a key.
 2. In Vercel → scentsabad-kunw → Settings → Environment Variables, add `GROQ_API_KEY` with your key, environment Production, and save it before deploying.
