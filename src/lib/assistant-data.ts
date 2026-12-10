@@ -103,7 +103,7 @@ export async function getLiveStoreData() {
       ),
   ]);
 
-  const products = liveProducts.map((p) => ({
+  const productRows = liveProducts.map((p) => ({
     slug: p.slug,
     title: p.title,
     subtitle: p.subtitle,
@@ -150,5 +150,5 @@ export async function getLiveStoreData() {
     minOrderCents: promo.minOrderCents,
   }));
 
-  return { products, settings, promos };
+  return { products: productRows, settings, promos };
 }
